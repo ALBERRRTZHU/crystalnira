@@ -1,26 +1,156 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fbf8f3;
+  color: #111;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  nav {
+    top: 12px !important;
+    width: calc(100% - 24px) !important;
+  }
+
+  nav > div {
+    height: auto !important;
+    padding: 16px 18px !important;
+  }
+
+  nav a {
+    display: none;
+  }
+
+  section {
+    grid-template-columns: 1fr !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  h1 {
+    font-size: 76px !important;
+  }
+
+  h2 {
+    font-size: 58px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 58px !important;
+    letter-spacing: 2px !important;
+  }
+
+  h2 {
+    font-size: 46px !important;
+    letter-spacing: 2px !important;
+  }
+
+  section {
+    padding-top: 90px !important;
+    padding-bottom: 70px !important;
+  }
+}
+.glow-card {
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.glow-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 30px 80px rgba(180, 140, 80, 0.18),
+    0 10px 30px rgba(0, 0, 0, 0.06);
+  border-color: rgba(190, 145, 70, 0.3);
+}
+
+.gold-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-button::before {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 60%;
+  height: 320%;
+  background: rgba(255,255,255,0.25);
+  transform: rotate(25deg);
+  transition: all 0.8s ease;
+}
+
+.gold-button:hover::before {
+  left: 130%;
+}
+
+.soft-float {
+  animation: floatMove 6s ease-in-out infinite;
+}
+
+@keyframes floatMove {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
